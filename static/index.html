@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メモ帳</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>メモ帳</h1>
+      <div id="user-info" class="user-info" hidden>
+        <span id="user-email"></span>
+        <button type="button" id="logout-button" class="link-button">ログアウト</button>
+      </div>
+    </header>
+
+    <form id="memo-form" class="memo-form">
+      <textarea id="memo-input" rows="3" placeholder="メモを入力してください"></textarea>
+      <div class="form-footer">
+        <p id="error" class="error" role="alert"></p>
+        <button type="submit">登録</button>
+      </div>
+    </form>
+
+    <!-- AI機能（ログインした人だけが使える） -->
+    <section class="ai-section">
+      <div class="ai-header">
+        <h2>AIでカテゴリ分け</h2>
+        <button type="button" id="ai-button" class="ai-button" hidden>AIでメモを分類する</button>
+      </div>
+
+      <!-- 未ログインのときに表示するログインフォーム -->
+      <form id="auth-form" class="auth-form">
+        <p class="auth-note">AI機能を使うにはログインしてください</p>
+        <div class="auth-fields">
+          <input type="email" id="auth-email" placeholder="メールアドレス" autocomplete="email" required>
+          <input type="password" id="auth-password" placeholder="パスワード（8文字以上）" autocomplete="current-password" required>
+        </div>
+        <div class="auth-buttons">
+          <button type="submit" data-mode="login">ログイン</button>
+          <button type="submit" data-mode="signup" class="secondary">新規登録</button>
+        </div>
+        <p id="auth-error" class="error" role="alert"></p>
+      </form>
+
+      <p id="ai-error" class="error" role="alert"></p>
+      <p id="ai-loading" class="ai-loading" hidden>AIがメモを分類しています…</p>
+
+      <!-- 分類結果（メモをドラッグ&ドロップして別のカテゴリに移動できる） -->
+      <div id="board-area" hidden>
+        <p class="board-note">メモをドラッグして別のカテゴリに移動できます。手動で移動したメモは、AIで分類し直しても変わりません。</p>
+        <div id="board" class="board"></div>
+      </div>
+    </section>
+
+    <ul id="memo-list" class="memo-list"></ul>
+    <p id="empty" class="empty" hidden>メモがありません</p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

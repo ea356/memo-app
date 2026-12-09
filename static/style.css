@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #333;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.memo-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.memo-form textarea:focus {
+  outline: none;
+  border-color: #888;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.error {
+  margin: 0;
+  color: #c0392b;
+  font-size: 0.875rem;
+}
+
+button {
+  padding: 8px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #333;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #555;
+}
+
+button:disabled {
+  background: #aaa;
+  cursor: default;
+}
+
+.memo-list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+}
+
+.memo-item {
+  padding: 16px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.memo-content {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.memo-date {
+  margin-top: 4px;
+  color: #999;
+  font-size: 0.75rem;
+}
+
+.empty {
+  margin-top: 32px;
+  color: #999;
+  text-align: center;
+}
+
+/* ===== ヘッダー・ログイン ===== */
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.user-info {
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.link-button {
+  margin-left: 8px;
+  padding: 0;
+  background: none;
+  color: #666;
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  background: none;
+  color: #333;
+}
+
+.auth-form {
+  padding: 16px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.auth-note {
+  margin: 0 0 12px;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.auth-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.auth-fields input {
+  flex: 1 1 200px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.auth-fields input:focus {
+  outline: none;
+  border-color: #888;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+button.secondary {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+}
+
+button.secondary:hover {
+  background: #f5f5f5;
+}
+
+/* ===== AIの提案 ===== */
+.ai-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #eee;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ai-header h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ai-loading {
+  margin: 0;
+  color: #777;
+}
+
+/* ===== カテゴリのボード（ドラッグ&ドロップ） ===== */
+.board-note {
+  margin: 12px 0;
+  color: #777;
+  font-size: 0.8125rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.board-column {
+  min-height: 120px;
+  padding: 12px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #f7f8fa;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.board-column.unclassified {
+  border: 2px dashed #ddd;
+  background: #fff;
+}
+
+.board-column.drag-over {
+  border-color: #888;
+  background: #eef0f3;
+}
+
+.board-column h3 {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.board-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.board-card {
+  padding: 10px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  cursor: grab;
+}
+
+.board-card.dragging {
+  opacity: 0.4;
+}
+
+.board-card-content {
+  margin: 0;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.board-card-reason {
+  margin: 4px 0 0;
+  color: #999;
+  font-size: 0.75rem;
+}
+
+.board-badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #eef0f3;
+  color: #666;
+  font-size: 0.6875rem;
+}
+
+.board-select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 2px 4px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  color: #555;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.board-empty {
+  margin: 0;
+  padding: 12px 0;
+  color: #bbb;
+  font-size: 0.75rem;
+  text-align: center;
+}
